@@ -61,10 +61,6 @@ POSTS = [
         "content": "I've been struggling with async programming for months, but FastAPI's approach finally made it click. Using 'async def' for endpoints and 'await' for database calls just makes sense.",
     },
     {
-        "title": "Schafer? I Barely Know Her!",
-        "content": "Is anyone actually reading these blog posts? Do they really need to say anything? I can keep going all day. At least AI can... Claude, keep going, please.",
-    },
-    {
         "title": "Pydantic Validation is Magic",
         "content": "The way Pydantic handles validation in FastAPI is incredible. Define your model with type hints, and boom - automatic validation, serialization, and documentation. No more writing validation code by hand!",
     },
@@ -223,9 +219,9 @@ POSTS = [
 ]
 
 # The 44th post - always the oldest (easter egg for pagination tutorial)
-POST_43 = {
+POST_42 = {
     "title": "Final Post",
-    "content": "If you've paginated all the way to this post, the 43rd one... You've reached the end.",
+    "content": "If you've paginated all the way to this post, the 42nd one... You've reached the end.",
 }
 
 
@@ -255,7 +251,7 @@ async def update_post_dates() -> None:
         if not posts:
             return
 
-        # First post (POST_44) is the oldest - ~90 days ago
+        # First post (POST_42) is the oldest - ~90 days ago
         await db.execute(
             update(models.Post)
             .where(models.Post.id == posts[0].id)
@@ -336,14 +332,14 @@ async def populate() -> None:
 
         print(f"\nCreating {len(POSTS) + 1} posts...")
 
-        # First create POST_43 (will become oldest after date update)
+        # First create POST_42 (will become oldest after date update)
         response = await client.post(
             "/api/posts",
-            json={"title": POST_43["title"], "content": POST_43["content"]},
+            json={"title": POST_42["title"], "content": POST_42["content"]},
             headers={"Authorization": f"Bearer {users[0]['token']}"},
         )
         response.raise_for_status()
-        print(f"  Created: '{POST_43['title']}'")
+        print(f"  Created: '{POST_42['title']}'")
 
         # Create remaining posts in reverse (last in list = oldest, first = newest)
         for i, post_data in enumerate(reversed(POSTS)):
