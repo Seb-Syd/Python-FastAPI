@@ -161,6 +161,26 @@ async def account_page(request: Request):
     )
 
 
+@app.get("/forgot-password", include_in_schema=False)
+async def forgot_password_page(request: Request):
+    return templates.TemplateResponse(
+        request,
+        "forgot_password.html",
+        {"title": "Forgot Password"},
+    )
+
+
+@app.get("/reset-password", include_in_schema=False)
+async def reset_password_page(request: Request):
+    response = templates.TemplateResponse(
+        request,
+        "reset_password.html",
+        {"title": "Reset Password"},
+    )
+    response.headers["Referrer-Policy"] = "no-referrer" # Security: prevents the reset token in the reset password URL being sent to the new site by not including the URL the user came from
+    return response
+
+
 
 
 @app.exception_handler(StarletteHTTPException)
