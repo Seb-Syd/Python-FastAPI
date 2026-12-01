@@ -54,6 +54,7 @@ class Post(Base):
         DateTime(timezone=True),
         default=lambda: datetime.now(UTC),
     )
+    likes: Mapped[int] = mapped_column(Integer, default=0, server_default="0") # without a server_default value the database would try to set null for existing rows - would fail since this column does not allow null values
 
     author: Mapped[User] = relationship(back_populates="posts")
 
