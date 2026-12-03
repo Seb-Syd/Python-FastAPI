@@ -13,7 +13,7 @@ import models
 from database import engine, get_db
 
 from contextlib import asynccontextmanager
-from fastapi.exception_handlers import http_exception_handler, websocket_request_validation_exception_handler
+from fastapi.exception_handlers import http_exception_handler, request_validation_exception_handler
 
 from routers import posts, users
 
@@ -206,7 +206,7 @@ async def general_http_exception_handler(request: Request, exception: StarletteH
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exception: RequestValidationError):
     if request.url.path.startswith("/api"):
-        return await websocket_request_validation_exception_handler(request, exception)
+        return await request_validation_exception_handler(request, exception)
 
     return templates.TemplateResponse(
         request,
